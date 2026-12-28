@@ -10,6 +10,16 @@ This project starts from the v40.5 C19Core V3.7 action. It develops the Madelung
 
 The result is a balance for a matter phase current in one invariant polarization. It supplies a weak density and momentum starting point at zeros of the matter field, where dividing by density would be undefined. Positivity of a carrier-normalized density and identification of the current with continuum fluid momentum require a suitable limiting class. See [STAGES.md](STAGES.md) for the precise claims and next steps.
 
+## Continuum result
+
+Lean derives the quantum stress and the χ-mediated force for the smooth weak-envelope sector. The force is the matter density times the negative gradient of the regulator potential. The reciprocal action supplies that potential's Poisson equation from the same matter density. The finite-bond rate estimate and its C19 spatial limit are separate from the time-dependent convergence question.
+
+The nonzero standing Choquard witness satisfies hydrostatic Madelung–Poisson equilibrium wherever its amplitude is nonzero, with live Ψ–χ tracking on the same witness. The native neighbor proof propagates the edge-energy bound for moving references with certified spatial and temporal budgets. Under the stated local amplitude, reference-gradient, and test-norm bounds, the general current theorem gives a tested bond-current error of order t² at mesh t². A translated nonzero Choquard profile supplies a moving continuum reference and actual lattice samples. Lean verifies the Ψ phase across each C19 bond, the phase-aligned Ψ midpoint, the joint native residual estimate at each site, and spatially decaying bounds for the modulated Ψ rays and both slow-time derivatives. A fixed dilation meets the amplitude and spatial norm thresholds over a fixed slow-time window. Both native defining defects on those samples satisfy a joint O(δ⁹) lattice square-norm bound on a fixed slow-time window. The exact native update from the two sampled initial layers converges to the same moving reference in both fields, uniformly across the lattice and a fixed slow-time interval. The scope and equations are in [STAGES.md](STAGES.md).
+
+## Scope
+
+The lattice theorem uses the invariant polarization of the action. The continuum stress identity applies to a smooth envelope with the stated derivative data. The convergence theorem tracks one axially boosted Choquard profile in native coordinates. It gives scaled field and C19 bond error bounds on a fixed slow-time interval. Convergence of the time-differentiated lattice momentum balance to the continuum stress divergence on general live histories and calibration by substrate clocks and rulers remain outside this result.
+
 ## Pinned dependencies
 
 | Repository | Revision | Lean reuse |
