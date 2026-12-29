@@ -29,3 +29,5 @@ The lattice theorem uses the invariant polarization of the action. The continuum
 | [LeanEhrenfestDerivation](https://github.com/gpartin/LeanEhrenfestDerivation/tree/049346ea26f5c6586df445a10e1ab30d898239d9) | 049346ea26f5c6586df445a10e1ab30d898239d9 | Weighted C19 directional momentum |
 
 Build with the pinned Lean toolchain using `lake exe cache get` to fetch the Mathlib cache and `python3 verify.py` to build and audit every production module. The audit accepts only Lean's standard foundations.
+
+> [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
