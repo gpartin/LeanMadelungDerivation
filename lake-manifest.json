@@ -10,8 +10,8 @@
       "inherited": false,
       "type": "git",
       "url": "https://github.com/gpartin/LeanEhrenfestDerivation.git",
-      "rev": "af6f1f7acd7b819fd5598d2b7e7295d596ca9f43",
-      "inputRev": "af6f1f7acd7b819fd5598d2b7e7295d596ca9f43",
+      "rev": "f4791b6d95a40c059cd9c5bb04fa407411b8b44f",
+      "inputRev": "f4791b6d95a40c059cd9c5bb04fa407411b8b44f",
       "subDir": null
     },
     {
@@ -22,15 +22,15 @@
       "inherited": false,
       "type": "git",
       "url": "https://github.com/gpartin/LeanSchrodingerPoissonDerivation.git",
-      "rev": "bb3e6525eb2baf9a513a8cb2b9679ca0ca5b4ef4",
-      "inputRev": "bb3e6525eb2baf9a513a8cb2b9679ca0ca5b4ef4",
+      "rev": "5aaa32df5d1c7d83e82e47e374edf2eb796f50fb",
+      "inputRev": "5aaa32df5d1c7d83e82e47e374edf2eb796f50fb",
       "subDir": null
     },
     {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "6e13055f085dd4d867eaabdab9ec70e44fb68b7c",
-      "inputRev": "6e13055f085dd4d867eaabdab9ec70e44fb68b7c",
+      "rev": "0604380407f4bf6806e378802ae226bcc0826383",
+      "inputRev": "0604380407f4bf6806e378802ae226bcc0826383",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -58,8 +58,8 @@
       "inherited": true,
       "type": "git",
       "url": "https://github.com/gpartin/LeanGravityDerivation.git",
-      "rev": "0d753446f6f811b0218434682cffff8fbd679a7a",
-      "inputRev": "0d753446f6f811b0218434682cffff8fbd679a7a",
+      "rev": "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e",
+      "inputRev": "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e",
       "subDir": null
     },
     {
