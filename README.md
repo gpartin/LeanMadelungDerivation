@@ -24,10 +24,16 @@ The lattice theorem uses the invariant polarization of the action. The continuum
 
 | Repository | Revision | Lean reuse |
 | --- | --- | --- |
-| [C19Core](https://github.com/gpartin/C19Core/tree/c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7) | c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7 | V3.7 centered forces, C19 geometry and phase pairing |
-| [LeanSchrodingerPoissonDerivation](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/c3f32afee05230e9efe7eefd585f81a0fec39e6e) | c3f32afee05230e9efe7eefd585f81a0fec39e6e | Native polarized history, weak link-charge balance and finite matter propagation |
-| [LeanEhrenfestDerivation](https://github.com/gpartin/LeanEhrenfestDerivation/tree/049346ea26f5c6586df445a10e1ab30d898239d9) | 049346ea26f5c6586df445a10e1ab30d898239d9 | Weighted C19 directional momentum |
+| [C19Core](https://github.com/gpartin/C19Core/tree/0604380407f4bf6806e378802ae226bcc0826383) | 0604380407f4bf6806e378802ae226bcc0826383 | V3.7 centered forces, C19 geometry and phase pairing |
+| [LeanSchrodingerPoissonDerivation](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/d42cf5db2f4e28dad276ec8cc4f998eda64cebc3) | d42cf5db2f4e28dad276ec8cc4f998eda64cebc3 | Native polarized history, weak link-charge balance and finite matter propagation |
+| [LeanEhrenfestDerivation](https://github.com/gpartin/LeanEhrenfestDerivation/tree/2eb46302bfcd9a310312a8da2253eae2bb25d1e1) | 2eb46302bfcd9a310312a8da2253eae2bb25d1e1 | Weighted C19 directional momentum |
 
 Build with the pinned Lean toolchain using `lake exe cache get` to fetch the Mathlib cache and `python3 verify.py` to build and audit every production module. The audit accepts only Lean's standard foundations.
 
 > [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+## Research preprint
+
+- [Published v1.0](https://doi.org/10.5281/zenodo.25846272) and [concept DOI](https://doi.org/10.5281/zenodo.25846271).
+- [Manuscript archive](paper/README.md), [exact verified owner proof](https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635) and [successful Lean 4.37.0 owner audit](https://github.com/gpartin/LeanMadelungDerivation/actions/runs/52918010773).
+- [LeanPool PR #1806](https://github.com/LeanPool/lean-pool/pull/1806) was open at publication; current status at that link. The manuscript does not claim downstream acceptance, peer review, unrestricted hydrodynamic convergence or empirical confirmation.
