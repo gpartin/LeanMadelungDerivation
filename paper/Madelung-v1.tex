@@ -1,0 +1,107 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=27mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\draft}{\begin{center}\color{labteal}\fbox{\textbf{PREPRINT 1.0 --- Owner proof verified; not peer reviewed}}\end{center}}
+
+\hypersetup{pdftitle={Madelung Stress and Live Choquard Profile Tracking from a Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{Madelung Stress and Live Choquard Profile Tracking from a Reciprocal Cubic Lattice}\\[4pt]\large Exact native momentum, smooth-envelope stress, and one controlled moving witness in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 31, 2026 \\ Version 1.0}
+\begin{document}
+\maketitle
+\draft
+\begin{abstract}
+In an invariant polarization of the reciprocal cubic-lattice action, the exact centered update yields a matter-phase-current balance from the live exterior-area field and a signed charge-moment second difference. The smooth weak-envelope constitutive calculation identifies a polynomial quantum stress and a regulator-mediated force, with the reciprocal Poisson source on the same density. A standing nonzero Choquard witness obeys the hydrostatic Madelung–Poisson relation away from nodes. A separate axially boosted Choquard reference with nonzero current supplies matched two-layer native launches and quantified uniform tracking of both fields and bonds on a fixed slow-time interval. General time-differentiated lattice momentum convergence and physical calibration remain open. The exact public owner build and declaration audit passed; no LeanPool acceptance or peer review is claimed.
+\end{abstract}
+\noindent\textbf{Keywords:} Madelung equations; quantum stress; Schrödinger--Poisson; Choquard profile; native momentum; Lean 4.
+\section{Native model and scope}
+We use the unchanged reciprocal two-field cubic lattice action, with $\Psi_i,\chi_i\in\C^3$, six face neighbors of weight 2 and twelve edge neighbors of weight 1. For the set $D$ of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal L f)_i&=\sum_{v\in D}w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^2,\quad \rho_{\chi,i}=\norm{\chi_i}^2,\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i .
+\end{align*}
+In native units, with vacuum magnitude 19 and equal kinetic weights, the accelerations are
+\begin{align*}
+ A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+ A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i.
+\end{align*}
+The centered native update is $q_{n+2}=2q_{n+1}-q_n+h^2 A(q_{n+1})$ for either field. Each result below works in its own explicitly prepared sector of this update, not in arbitrary solutions of the nonlinear action. The formalization is a calculation inside a proposed model; no empirical validation of the model follows.
+
+\section{Exact native momentum in invariant polarization}
+In the invariant polarization, complex components \(p,c\) of the matter and regulator fields have active exterior-area component \(w=cp\). Both components advance from the same two committed layers and experience their full action-derived forces. Applying the centered update to the product gives drift area plus the two force corrections and their product at order \(h^4\). The source \code{live\_local\_momentum\_balance} expands this change into weighted directional bond currents from both endpoints. The directional matter momentum is the Ehrenfest observable on \(w\) divided by 361; at a uniform \(c=19\) snapshot it agrees with that observable on \(p\).
+
+For compact initial matter (the regulator need not be compact), finite native propagation permits the coordinate-weighted sum of signed staggered phase charge. For a support union \(S\) specified in the source, its moment \(M_n(S)\) satisfies the exact identity
+\[
+ M_{n+2}(S)-2M_{n+1}(S)+M_n(S)
+ =-12h^2[P_{n+2}(S)-P_{n+1}(S)] .
+\]
+Here \(P_n\) is the corresponding summed directional momentum of the exterior-area field. Signed native charge is not assumed equal to squared-amplitude probability density.
+
+\section{Smooth weak-envelope stress and regulator force}
+In the slow native-coordinate convention let \(D=6/19\), \(A\) be a resolved smooth envelope, \(\rho=|A|^2\), \(j_a=\operatorname{Im}(\overline A\,\partial_a A)\). The continuum constitutive calculation on the derivative data of the same envelope gives
+\[
+ \partial_\tau\rho+2D\nabla\cdot j=0,\quad
+ \partial_\tau j_a+\sum_b\partial_bT_{ab}=-\rho\partial_a V,
+ \quad 12\Delta V=19\rho .
+\]
+The polynomial envelope stress is
+\[
+ T_{ab}=2D\operatorname{Re}(\overline{\partial_a A}\partial_b A)
+       -\frac{D}{2}\partial_a\partial_b\rho .
+\]
+It makes sense also at nodes. Away from nodes, where \(\rho>0\), the source proves the split
+\[
+ T_{ab}=\frac{2D\,j_aj_b}{\rho}
+ +\frac D2\left(\frac{\partial_a\rho\,\partial_b\rho}{\rho}
+   -\partial_a\partial_b\rho\right).
+\]
+This is a Madelung-type convective and quantum stress \cite{comparison}. The regulated potential force and reciprocal Poisson source arise from the same matter and regulator force rows. The smooth-envelope consistency and finite-bond estimates must be distinguished from general live-history convergence of the time-differentiated momentum balance.
+
+\section{Standing and moving witnesses}
+For a nonzero weighted standing Choquard witness, the formalized derivative identity gives \(Q=-D\,\Delta\sqrt{\rho}/\sqrt{\rho}\) away from nodes and
+\[
+ V+Q=\mathrm{frequency},\qquad
+ 12\Delta V=19A^2 .
+\]
+The standing current vanishes. The source connects these continuum identities with the same exact standing native field-tracking preparation.
+
+A different result constructs one axially boosted nonzero Choquard reference with translated regulator, matched phase and nonzero moving current. The theorem \code{exists\_live\_moving\_choquard} states that for each nonzero boost parameter and positive finite slow time \(T\), there are profiles and constants \(0<b\le1,\eta>0,E>0\). For all \(0<t\le\eta\) and \(0<h\le1/32\) with \(h\le(bt)^2,\ h\le t^3\), and native-step counts \(N\) with \((N+1)ht^4\le T\), the exact update launched from the two sampled reference layers obeys for both fields \(\psi,\chi\)
+\[
+ \sup_{n\le N+1,\ i}
+ \left|\frac{f_n(i)-f_n^{\rm ref}(i)}{t^4}\right|\le Et .
+\]
+Its corresponding directed bond bounds hold at layer \(n+1\), \(n\leq N\), in the source's square-norm \code{BondBound} with \(Et^5\). The movement is of one mathematical reference in native coordinates, not an arbitrary fluid flow or a measured body.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.91\linewidth]{Madelung-illustration.png}
+\caption{Conceptual map of the established native moment balance, smooth-envelope stress, and special standing/moving references. The distinction between these results prevents treating a specific moving witness as general live momentum convergence.}
+\end{figure}
+\section{Scope}
+The derived constitutive identities and verified tracking of one boosted Choquard witness are not a theorem of general live-fluid convergence. In particular convergence of the time-differentiated lattice momentum balance to continuum stress divergence for arbitrary live histories and calibration by substrate clocks and rulers remain open. No empirical validation of the model is represented.
+
+\section{Formal source and reproducibility}
+The exact public owner proof is \href{https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635}{revision 6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635}. Its \href{https://github.com/gpartin/LeanMadelungDerivation/actions/runs/52918010773}{hosted proof workflow} passed. Lean 4.37.0 and Mathlib are pinned in the manifest. The owner theorem source is byte-identical to the historical reviewed revision. The source's \code{README.md}, pinned dependencies and \code{verify.py} describe the mathematical scope and reproduction of the owner build and compiled declaration audit. The downstream \href{https://github.com/LeanPool/lean-pool/pull/1806}{LeanPool submission 1806} passed the displayed automated checks and was open at manuscript finalization. This is owner-verified mathematical evidence, not a claim of LeanPool acceptance, journal peer review, or experimental confirmation.
+\section*{Declarations}
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. This manuscript and original illustration are licensed CC BY-NC-ND 4.0; the existing software license remains unchanged.
+\begin{thebibliography}{9}
+\bibitem{comparison} E. Madelung, Quantentheorie in hydrodynamischer Form, Zeitschrift für Physik 40 (1927), 322--326. \href{https://doi.org/10.1007/BF01400372}{doi:10.1007/BF01400372}.
+\bibitem{native} Greg D. Partin, \href{https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635}{exact owner-verified public proof revision}, 2026.
+\end{thebibliography}
+\end{document}

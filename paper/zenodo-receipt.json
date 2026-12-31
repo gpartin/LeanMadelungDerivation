@@ -1,0 +1,16 @@
+{
+  "id": 25846272,
+  "doi": "10.5281/zenodo.25846272",
+  "title": "Madelung Stress and Live Choquard Profile Tracking from a Reciprocal Cubic Lattice: Exact native momentum, smooth-envelope stress, and one controlled moving witness in Lean 4",
+  "repo": "LeanMadelungDerivation",
+  "files": {
+    "Madelung-v1.pdf": "147b1bb8470b274eb0c770e3ff4bd3b4",
+    "Madelung-v1.tex": "e5df8c312b98e847dec24d29528413b0",
+    "Madelung-illustration.png": "316c51ed0564841e7671eadb6146559d"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25846272",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25846271",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
