@@ -12,7 +12,7 @@ rev = "0604380407f4bf6806e378802ae226bcc0826383"
 [[require]]
 name = "LeanSchrodingerPoissonDerivation"
 git = "https://github.com/gpartin/LeanSchrodingerPoissonDerivation.git"
-rev = "5aaa32df5d1c7d83e82e47e374edf2eb796f50fb"
+rev = "98ba3bedea475e51b252eef9685aa4ade7076de1"
 
 [[require]]
 name = "LeanEhrenfestDerivation"
