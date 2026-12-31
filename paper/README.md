@@ -5,7 +5,7 @@
 - [Published version DOI](https://doi.org/10.5281/zenodo.25846272)
 - [Stable concept DOI](https://doi.org/10.5281/zenodo.25846271)
 - [PDF](Madelung-v1.pdf), [LaTeX](Madelung-v1.tex), [schematic](Madelung-illustration.png)
-- [Exact owner proof](https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635) and [successful hosted audit](https://github.com/gpartin/LeanMadelungDerivation/actions/runs/52918010773). [LeanPool PR #1806](https://github.com/LeanPool/lean-pool/pull/1806) was open at manuscript finalization; no acceptance or peer review claimed.
+- [Exact owner proof](https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635) and [successful hosted audit](https://github.com/gpartin/LeanMadelungDerivation/actions/runs/52918010773). [LeanPool PR #1806](https://github.com/LeanPool/lean-pool/pull/1806) was open at manuscript finalization and subsequently merged December 31, 2026. See [accepted proof parity and provenance](../LEANPOOL_ACCEPTANCE.md). The first edition did not claim acceptance; no journal peer review is claimed.
 
 Exact live native signed phase-current moment balance, smooth weak-envelope polynomial stress and one controlled axially boosted Choquard reference with joint native field and directed-bond error bounds over a fixed slow-time window. General time-differentiated lattice momentum convergence, physical calibration and empirical validation remain open.
 
