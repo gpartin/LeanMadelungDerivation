@@ -7,14 +7,14 @@ name = "LeanMadelungDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
 
 [[require]]
 name = "LeanSchrodingerPoissonDerivation"
 git = "https://github.com/gpartin/LeanSchrodingerPoissonDerivation.git"
-rev = "c3f32afee05230e9efe7eefd585f81a0fec39e6e"
+rev = "d42cf5db2f4e28dad276ec8cc4f998eda64cebc3"
 
 [[require]]
 name = "LeanEhrenfestDerivation"
 git = "https://github.com/gpartin/LeanEhrenfestDerivation.git"
-rev = "049346ea26f5c6586df445a10e1ab30d898239d9"
+rev = "2eb46302bfcd9a310312a8da2253eae2bb25d1e1"
