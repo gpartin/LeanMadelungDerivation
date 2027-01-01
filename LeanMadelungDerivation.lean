@@ -11,3 +11,4 @@ import LeanMadelungDerivation.BoostedProductRays
 import LeanMadelungDerivation.BoostedStencilSecond
 import LeanMadelungDerivation.MovingJointResidual
 import LeanMadelungDerivation.MovingChoquardConvergence
+import LeanMadelungDerivation.TauCetiMovingPotential

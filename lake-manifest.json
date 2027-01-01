@@ -3,6 +3,18 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
+      "type": "git",
+      "url": "https://github.com/TauCetiProject/TauCeti",
+      "rev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "inputRev": "8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "subDir": null,
+      "scope": "",
+      "inherited": false,
+      "name": "TauCeti",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
       "name": "LeanEhrenfestDerivation",
       "scope": "",
       "manifestFile": "lake-manifest.json",
@@ -22,8 +34,8 @@
       "inherited": false,
       "type": "git",
       "url": "https://github.com/gpartin/LeanSchrodingerPoissonDerivation.git",
-      "rev": "d42cf5db2f4e28dad276ec8cc4f998eda64cebc3",
-      "inputRev": "d42cf5db2f4e28dad276ec8cc4f998eda64cebc3",
+      "rev": "24fda73d2fb5bd43bc867750711b91fb0d3bfc8e",
+      "inputRev": "24fda73d2fb5bd43bc867750711b91fb0d3bfc8e",
       "subDir": null
     },
     {

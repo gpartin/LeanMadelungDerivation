@@ -72,3 +72,5 @@ run_cmd do
 #print axioms C19Madelung.moving_samples_temporal_budget
 #print axioms C19Madelung.live_tracks_moving_choquard
 #print axioms C19Madelung.exists_live_moving_choquard
+#print axioms C19Madelung.translated_newtonian_kernel
+#print axioms C19Madelung.exists_live_moving_newtonian_kernel
