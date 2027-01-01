@@ -37,3 +37,7 @@ Build with the pinned Lean toolchain using `lake exe cache get` to fetch the Mat
 - [Published v1.0](https://doi.org/10.5281/zenodo.25846272) and [concept DOI](https://doi.org/10.5281/zenodo.25846271).
 - [Manuscript archive](paper/README.md), [exact verified owner proof](https://github.com/gpartin/LeanMadelungDerivation/tree/6bccaa6d2096b5b45ddb7fbe34dbb6535e8d8635) and [successful Lean 4.37.0 owner audit](https://github.com/gpartin/LeanMadelungDerivation/actions/runs/52918010773).
 - [LeanPool PR #1806](https://github.com/LeanPool/lean-pool/pull/1806) was open at publication and merged on December 31, 2026 at 23:12:35 UTC. See [accepted proof parity and provenance](LEANPOOL_ACCEPTANCE.md). The manuscript does not claim downstream acceptance, peer review, unrestricted hydrodynamic convergence or empirical confirmation.
+
+### Independent moving Coulomb potential
+
+The verified standing Schrödinger–Poisson provider identifies its potential with the pinned independent Tau Ceti Newtonian kernel. Spatial translation of the actual moving nonzero profile preserves that Coulomb identity while the unchanged live C19 evolution tracks it over a stated fixed slow-time horizon. This checks the imported Poisson component, not an independent full Madelung or Choquard theorem.
