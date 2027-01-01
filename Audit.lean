@@ -71,4 +71,7 @@ run_cmd do
 #print axioms C19Madelung.moving_sample_area_norm
 #print axioms C19Madelung.moving_samples_temporal_budget
 #print axioms C19Madelung.live_tracks_moving_choquard
+#print axioms C19Madelung.live_tracks_moving_choquard_with_incoming
+#print axioms C19Madelung.incoming_input_transfer
+#print axioms C19Madelung.launchFromComparison_clipped_eq
 #print axioms C19Madelung.exists_live_moving_choquard

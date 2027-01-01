@@ -55,9 +55,29 @@ private theorem temporal_input_transfer {h eps K A B : ℝ} {z : ℂ} {p q : His
     exact H.matterChange
   · simpa only [centeredAlignedIncrement,h₀,h₂] using H.regulatorChange
 
-/-- The finite-horizon extension is used only to supply norms of
-comparison layers beyond the requested interval. -/
-private def comparisonOnWindow (p : History) (N : ℕ) : History := fun n => p (min n (N+1))
+/-- On the tested two layers, an incoming-energy bound transfers from the
+finite-horizon comparison to the original moving reference. -/
+theorem incoming_input_transfer {h eps K : ℝ} {z : ℂ}
+    {live p q : History} {n : ℕ}
+    (h₀ : p n = q n) (h₁ : p (n+1) = q (n+1))
+    (H : IncomingEnergyBounds h eps z
+      (fun j i => (live j).1 i-(q j).1 i)
+      (fun j i => (live j).2 i-(q j).2 i) n K) :
+    IncomingEnergyBounds h eps z
+      (fun j i => (live j).1 i-(p j).1 i)
+      (fun j i => (live j).2 i-(p j).2 i) n K := by
+  constructor
+  · simpa only [h₀,h₁] using H.matterIncrement
+  · simpa only [h₀,h₁] using H.regulatorIncrement
+  · simpa only [h₁] using H.matterMiddle
+  · simpa only [h₁] using H.matterBonds
+  · simpa only [h₁] using H.regulatorBonds
+  · simpa only [h₁] using H.matterSixth
+  · simpa only [h₁] using H.regulatorSixth
+
+/-- Extend a comparison history constantly after the requested finite horizon.
+It agrees exactly with the original history on every tested layer. -/
+def comparisonOnWindow (p : History) (N : ℕ) : History := fun n => p (min n (N+1))
 
 private theorem comparisonOnWindow_eq (p : History) (N n : ℕ) (hn : n ≤ N+1) :
     comparisonOnWindow p N n = p n := by simp [comparisonOnWindow,Nat.min_eq_left hn]
@@ -69,11 +89,16 @@ def launchFromComparison (h : ℝ) (ref : History) : Launch where
   p1 := (ref 1).1
   c1 := (ref 1).2
 
+theorem launchFromComparison_clipped_eq (h : ℝ) (ref : History) (N : ℕ) :
+    launchFromComparison h (comparisonOnWindow ref N) =
+      launchFromComparison h ref := by
+  cases N <;> simp [launchFromComparison, comparisonOnWindow]
+
 set_option maxHeartbeats 1600000 in
 /-- Live evolution from the first two moving samples tracks that same
 nonzero moving profile for a fixed slow-time horizon. Neither native
 equation is replaced during the evolution. -/
-theorem live_tracks_moving_choquard {A V : MacroPoint → ℝ} {freq C : ℝ}
+theorem live_tracks_moving_choquard_with_incoming {A V : MacroPoint → ℝ} {freq C : ℝ}
     (profile : StandingWeightedProfile A V freq C) (k T : ℝ) (hT : 0 < T) :
     ∃ b : ℝ, 0 < b ∧ b ≤ 1 ∧ ∃ limit > 0, ∃ E > 0,
       ∀ {t h : ℝ}, 0 < t → t ≤ limit → 0 < h → h ≤ 1/32 →
@@ -83,9 +108,15 @@ theorem live_tracks_moving_choquard {A V : MacroPoint → ℝ} {freq C : ℝ}
           (∀ n ≤ N+1, ∀ i,
             ‖((live n).1 i-(ref n).1 i)/(t:ℂ)^4‖ ≤ E*t ∧
             ‖((live n).2 i-(ref n).2 i)/(t:ℂ)^4‖ ≤ E*t) ∧
-          ∀ n ≤ N,
+          (∀ n ≤ N,
             BondBound 2 (fun i => (live (n+1)).1 i-(ref (n+1)).1 i) (E*t^5) ∧
-            BondBound 2 (fun i => (live (n+1)).2 i-(ref (n+1)).2 i) (E*t^5) := by
+            BondBound 2 (fun i => (live (n+1)).2 i-(ref (n+1)).2 i) (E*t^5)) ∧
+          ∀ n ≤ N,
+            let clipped := comparisonOnWindow ref N
+            let clippedLive := (launchFromComparison h clipped).layer
+            IncomingEnergyBounds h (t^2) (carrierStep h)
+              (fun j i => (clippedLive j).1 i-(clipped j).1 i)
+              (fun j i => (clippedLive j).2 i-(clipped j).2 i) n ((E/15)*t^5) := by
   obtain ⟨b₀,hb₀,hb₀₁,hamp⟩ := moving_sample_amplitude_budgets profile k T hT.le
   obtain ⟨J,hJ,hbond⟩ := moving_sample_bond_norms profile k T hT.le
   obtain ⟨G,hG,harea⟩ := moving_sample_area_norm profile k T hT.le
@@ -235,7 +266,7 @@ theorem live_tracks_moving_choquard {A V : MacroPoint → ℝ} {freq C : ℝ}
     intro n hn
     rw [show (K0*gain)*t^5 = K0*t^5*gain by ring]
     exact (hNative n hn).1
-  constructor
+  refine ⟨?_, ?_, ?_⟩
   · intro n hn i
     have H := scaled_pair_error_of_links h t (K0*gain) ht (by positivity) z launch.layer q N hinit.1 htrack n hn i
     simpa only [hUnclip,qLayer n hn] using H
@@ -247,6 +278,31 @@ theorem live_tracks_moving_choquard {A V : MacroPoint → ℝ} {freq C : ℝ}
       linarith only [h]
     exact ⟨fun d => by simpa only [hUnclip,qLayer (n+1) hhorizon] using (hp d).mono hNorm,
       fun d => by simpa only [hUnclip,qLayer (n+1) hhorizon] using (hc d).mono hNorm⟩
+  · intro n hn
+    simpa only [show (15*(K0*gain))/15=K0*gain by ring] using htrack n hn
+
+/-- The established public tracking theorem retains its original statement.
+The stronger theorem above also exports the incoming temporal and bond energy
+bounds needed by an action-derived stress comparison. -/
+theorem live_tracks_moving_choquard {A V : MacroPoint → ℝ} {freq C : ℝ}
+    (profile : StandingWeightedProfile A V freq C) (k T : ℝ) (hT : 0 < T) :
+    ∃ b : ℝ, 0 < b ∧ b ≤ 1 ∧ ∃ limit > 0, ∃ E > 0,
+      ∀ {t h : ℝ}, 0 < t → t ≤ limit → 0 < h → h ≤ 1/32 →
+        h ≤ (b*t)^2 → h ≤ t^3 → ∀ N : ℕ, ((N+1:ℕ):ℝ)*(h*t^4) ≤ T →
+          let ref := movingChoquardSamples A V freq k h ((b*t)^2) (carrierStep h)
+          let live := (launchFromComparison h ref).layer
+          (∀ n ≤ N+1, ∀ i,
+            ‖((live n).1 i-(ref n).1 i)/(t:ℂ)^4‖ ≤ E*t ∧
+            ‖((live n).2 i-(ref n).2 i)/(t:ℂ)^4‖ ≤ E*t) ∧
+          ∀ n ≤ N,
+            BondBound 2 (fun i => (live (n+1)).1 i-(ref (n+1)).1 i) (E*t^5) ∧
+            BondBound 2 (fun i => (live (n+1)).2 i-(ref (n+1)).2 i) (E*t^5) := by
+  obtain ⟨b,hb,hb₁,limit,hlimit,E,hE,H⟩ :=
+    live_tracks_moving_choquard_with_incoming profile k T hT
+  refine ⟨b,hb,hb₁,limit,hlimit,E,hE,?_⟩
+  intro t h ht htlim hh hhStep hhd hht N hN ref live
+  have hstrong := H ht htlim hh hhStep hhd hht N hN
+  exact ⟨hstrong.1,hstrong.2.1⟩
 
 /-- One concrete nonzero Choquard profile carries a nonzero current in
 the boosted continuum branch and is tracked by the unchanged two-field
