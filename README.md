@@ -28,6 +28,14 @@ The lattice theorem uses the invariant polarization of the action. The continuum
 | [LeanSchrodingerPoissonDerivation](https://github.com/gpartin/LeanSchrodingerPoissonDerivation/tree/d42cf5db2f4e28dad276ec8cc4f998eda64cebc3) | d42cf5db2f4e28dad276ec8cc4f998eda64cebc3 | Native polarized history, weak link-charge balance and finite matter propagation |
 | [LeanEhrenfestDerivation](https://github.com/gpartin/LeanEhrenfestDerivation/tree/2eb46302bfcd9a310312a8da2253eae2bb25d1e1) | 2eb46302bfcd9a310312a8da2253eae2bb25d1e1 | Weighted C19 directional momentum |
 
+`live_tracks_moving_choquard_with_incoming` additionally exports the incoming
+matter and regulator energy bounds already constructed in the moving-profile
+proof. The finite-horizon comparison equals the original reference on every
+measured layer; `incoming_input_transfer` records that relation. The original
+`live_tracks_moving_choquard` theorem keeps its public statement. These bounds
+are intended for a later native stress comparison and do not themselves prove
+a continuum fluid law.
+
 Build with the pinned Lean toolchain using `lake exe cache get` to fetch the Mathlib cache and `python3 verify.py` to build and audit every production module. The audit accepts only Lean's standard foundations.
 
 > [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
